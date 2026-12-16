@@ -40,6 +40,13 @@ ships to GitHub Pages; no backend.
 
 ## Notes
 
-- Untracked and staying untracked: `Plans/` and `sound-harness.html`. Never `git add -A`.
+- `Plans/` and `sound-harness.html` were meant to stay untracked, but commit 8168f1d added them (and pushed them to `origin/feat/overnight-council-ideas`). `Plans/warm-crunching-thimble.md` names the scrubbed brand. Never `git add -A`.
 - Secret scan clean: no real credentials. False positives: tool taglines ("leaked keys and secrets", "token validation"), CSS `mask-image`, `Plans/` origin-trial token references (no live value), `scripts/raised.ts:26` env var reference (`process.env.GITHUB_TOKEN` — no hardcoded value).
 - Pine Point Security (`pinepointsecurity.com`) is a distinct professional consulting brand, deliberately walled off from the necromancer persona.
+
+## Repo state (verified 2026-12-15, overmind)
+
+- `origin/main` (6d50511) is a **rewritten** history: its tree equals local af67110, but no local branch shares history with it past c73a3ca. Every local branch sits on the pre-rewrite history; rebase/cherry-pick onto `origin/main` before any push.
+- Not yet on `origin/main`: bf0208c (WebMCP), 8f6632f (Services/MONEY/PLAN/STATUS), 2a1fd96 + a52429c (council reports), 8168f1d (Plans + sound harness).
+- Local toolchain: `bun install --no-save && bun run build && bun run test` → build ok, 90/90 tests pass (Node 26 needs `--no-experimental-webstorage`, set in vitest.config.ts). CI still uses npm + package-lock.json on Node 22.
+- Overnight branches 04/05/07/09/10 carry a `rescue:` commit with the WIP recovered from the old `.claude/worktrees/` copies (unreviewed, unbuilt). `.claude/` is gitignored.
