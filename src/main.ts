@@ -1,5 +1,4 @@
 import { initCarousel } from './carousel';
-import { initUfo } from './ufo';
 import { initLenis } from './scroll/lenis';
 import { initCursor } from './cursor';
 import { initVeil } from './veil';
@@ -175,7 +174,6 @@ function safe(name: string, init: () => void): void {
 safe('carousel', () => initCarousel({
   scrollTo: el => (lenis ? lenis.scrollTo(el) : el.scrollIntoView({ block: 'center' })),
 }));
-safe('ufo', initUfo);
 if (FINE && !REDUCE) {
   safe('cursor', initCursor);
   safe('scramble', initScrambleHovers);
