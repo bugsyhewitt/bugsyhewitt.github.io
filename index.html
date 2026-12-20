@@ -253,23 +253,6 @@ img{display:block;max-width:100%;}
 .raised{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--ash-mid);}
 .raised.is-alive::before,.cc__alive.is-alive::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--blood);}
 
-/* ---------- visitor / ufo ---------- */
-.ufo{position:absolute;top:-8px;left:50%;width:76px;display:block;opacity:.85;z-index:5;
-  animation:ufo-drift 7s ease-in-out infinite;}
-.ufo svg{display:block;width:100%;height:auto;
-  filter:drop-shadow(0 0 9px rgba(74,255,110,.4));
-  transition:transform .35s var(--ease),filter .35s var(--ease);}
-.ufo:hover{opacity:1;}
-.ufo:hover svg{transform:scale(1.15);
-  filter:drop-shadow(0 0 18px rgba(74,255,110,.8));}
-.ufo__hull{fill:var(--coffin);stroke:var(--hair-bright);}
-.ufo__light{fill:#4aff6e;animation:pulse 2.8s infinite;}
-@keyframes ufo-drift{0%,100%{transform:translate(-18px,0) rotate(-2deg);}
-  25%{transform:translate(0,-8px) rotate(0deg);}
-  50%{transform:translate(18px,-2px) rotate(2deg);}
-  75%{transform:translate(0,-10px) rotate(1deg);}}
-@media (max-width:700px){.ufo{width:56px;top:-6px;}}
-
 /* ---------- carousel / the deck ---------- */
 .grimoire-carousel{overflow:hidden;
   padding-bottom:70px; /* = the nav's height: the caption clears the top of the page just as Specialities locks under the nav */
@@ -567,8 +550,8 @@ img{display:block;max-width:100%;}
   html{scroll-behavior:auto;}
   .js .reveal{opacity:1;transform:none;transition:none;}
   .veil{display:none;}
-  .marquee__track,.hero__cue-line,.ufo{animation:none;}
-  .ufo__light,.iline .cur,.term-cursor{animation:none;}
+  .marquee__track,.hero__cue-line{animation:none;}
+  .iline .cur,.term-cursor{animation:none;}
   .carousel__img,.carousel__proof{transition:none;} /* proofs swap instantly: no register snap */
   .hero__eyebrow,.hero__name,.hero__title,.hero__role{animation:none;opacity:1;}
   .hero__cue{animation:none;}
@@ -593,7 +576,7 @@ img{display:block;max-width:100%;}
   html,body{background:#fff!important;color:var(--ink);font-size:10.5pt;line-height:1.5;overflow:visible!important;}
   .grimoire-carousel,.hero__inner{overflow:visible!important;}  /* clipped boxes don't paginate */
   *{cursor:auto!important;}
-  .grain,.spine,.nav,.hero__gl,.hero__photo,.hero__scrim,.hero__cue,.veil,canvas,.marquee,.ufo,
+  .grain,.spine,.nav,.hero__gl,.hero__photo,.hero__scrim,.hero__cue,.veil,canvas,.marquee,
   .carousel-caption,.specs-hint,.specs-progress,.term-cursor,.seance__bar,
   .seance__prompt,.seance__out,.sline--dim,.cur{display:none!important;}
   .reveal,.project__name,.heading *{opacity:1!important;filter:none!important;transform:none!important;}
@@ -808,29 +791,6 @@ img{display:block;max-width:100%;}
   <div class="projects">
     <article class="project reveal">
       <div class="project__num" aria-hidden="true">01</div>
-      <div>
-        <h3 class="project__name">AlienClaw</h3>
-        <p class="project__blurb">Agent infrastructure where tool-composition genomes compete and
-          evolve, and the winning strategies climb a shared leaderboard.</p>
-        <div class="project__meta">
-          <span class="tag">Agents</span><span class="tag">Evolution</span><!--raised:alienclaw-->
-          <a class="inspect" href="https://github.com/bugsyhewitt/alienclaw" target="_blank" rel="noopener" aria-label="Inspect AlienClaw on GitHub">Inspect <span aria-hidden="true">&#8599;</span></a>
-        </div>
-      </div>
-      <a class="ufo" id="ufo" href="https://github.com/bugsyhewitt/alienclaw" target="_blank" rel="noopener"
-         tabindex="-1" aria-hidden="true">
-        <svg viewBox="0 0 120 64" aria-hidden="true" focusable="false">
-          <ellipse cx="60" cy="30" rx="34" ry="13" fill="rgba(74,255,110,.16)"/>
-          <path d="M38 26 Q60 4 82 26 Z" fill="rgba(233,230,221,.16)" stroke="rgba(233,230,221,.35)" stroke-width="1.5"/>
-          <ellipse class="ufo__hull" cx="60" cy="30" rx="36" ry="11" stroke-width="1.5"/>
-          <circle class="ufo__light" cx="38" cy="32" r="2.6"/>
-          <circle class="ufo__light" cx="60" cy="35" r="2.6" style="animation-delay:.9s"/>
-          <circle class="ufo__light" cx="82" cy="32" r="2.6" style="animation-delay:1.8s"/>
-        </svg>
-      </a>
-    </article>
-    <article class="project reveal">
-      <div class="project__num" aria-hidden="true">02</div>
       <div>
         <h3 class="project__name">Chimera</h3>
         <p class="project__blurb">Adaptive honeypot intelligence. SPRT sequential detection and POMDP
