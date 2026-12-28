@@ -68,7 +68,7 @@ Tone is clean + professional (NOT necromantic); the wall is intentional.
 </section>
 ```
 
-Confirm this block contains **no** v3x / pho3nix / l3viathan / Grimoire / necromancer
+Confirm this block contains **no** pho3nix / l3viathan / Grimoire / necromancer
 wording — it must read as a straight professional offering.
 
 **3b. Renumber the séance eyebrow** at line ~985 from `05 — the séance` to
