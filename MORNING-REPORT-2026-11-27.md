@@ -53,10 +53,10 @@
 - **Status:** Build ❌ · Tests ✅
 - **Branch:** `overnight/04-terminal-deepen`
 - **Skipped:** Yes — RAM under 3.5GB at build time
-- **Notes:** All file edits completed successfully before the RAM check. src/contact/seance.ts was extended with: (1) help — now returns 9 lines with ritual-voice descriptions for all 8 commands; (2) invoke ai-review — 9-line ritual message with engagement details mentioning pinepointsecurity.com as the engagement channel; (3) man &lt;cmd&gt; — returns NAME/SYNOPSIS/DESCRIPTION grimoire entries for all 8 canonical commands, unknown cmd returns a not-found epitaph, bare 'man' prompts for a subject; (4) unknown command error replaced with FATAL kernel-panic format including 'Segmentation fault (core dumped)'. All 77 tests pass (10 test files). The seance.test.ts was updated: help test checks new 9-line format, error test checks FATAL/Segfault pattern, XSS DOM test updated to match new error shape. 7 new test cases added covering invoke ai-review, invoke unknown rite, man sections, man unknown, man no-arg, and man coverage of all canonical commands. Build was skipped — available RAM was 2365 MB (threshold: 3500 MB). No commit was made per task rules.
+- **Notes:** All file edits completed successfully before the RAM check. src/contact/seance.ts was extended with: (1) help — now returns 9 lines with ritual-voice descriptions for all 8 commands; (2) invoke ai-review — 9-line ritual message with engagement details mentioning the business site as the engagement channel; (3) man &lt;cmd&gt; — returns NAME/SYNOPSIS/DESCRIPTION grimoire entries for all 8 canonical commands, unknown cmd returns a not-found epitaph, bare 'man' prompts for a subject; (4) unknown command error replaced with FATAL kernel-panic format including 'Segmentation fault (core dumped)'. All 77 tests pass (10 test files). The seance.test.ts was updated: help test checks new 9-line format, error test checks FATAL/Segfault pattern, XSS DOM test updated to match new error shape. 7 new test cases added covering invoke ai-review, invoke unknown rite, man sections, man unknown, man no-arg, and man coverage of all canonical commands. Build was skipped — available RAM was 2365 MB (threshold: 3500 MB). No commit was made per task rules.
 - **Decisions:**
   1. help formatting: multi-line (9 lines) with two-space indented command names padded to fixed width, em-dash separator, ritual-voice one-liners — Bugsy may prefer a single compact line like the original or a different column layout.
-  2. invoke ai-review output: 9 lines starting with 'the rite begins.' then a dotted-field block; pinepointsecurity.com appears as plain text in an 'engagement channel' field row (not a hyperlink) — Bugsy may want different wording or a different channel name.
+  2. invoke ai-review output: 9 lines starting with 'the rite begins.' then a dotted-field block; the business site appears as plain text in an 'engagement channel' field row (not a hyperlink) — Bugsy may want different wording or a different channel name.
   3. unknown command error: 'FATAL: unrecognized invocation — Segmentation fault (core dumped)  [ '<cmd>' ]' — Bugsy may prefer a shorter or different format; the existing seance.test.ts XSS and error tests were updated to match the new pattern.
   4. man page coverage: all 8 commands have entries; 'ls' synopsis shows 'ls [relics]' — Bugsy may want different DESCRIPTION copy for any entry.
 
@@ -212,7 +212,7 @@
 
 **15. 04-terminal-deepen:** help formatting: multi-line (9 lines), two-space indent, em-dash separator, ritual-voice one-liners. → Recommendation: Preview in the browser — if compact is preferred, ask for a single-line variant.
 
-**16. 04-terminal-deepen:** invoke ai-review output references pinepointsecurity.com as the engagement channel in plain text. → Recommendation: Confirm the channel name and whether a hyperlink is preferred over plain text.
+**16. 04-terminal-deepen:** invoke ai-review output references the business site as the engagement channel in plain text. → Recommendation: Confirm the channel name and whether a hyperlink is preferred over plain text.
 
 **17. 04-terminal-deepen:** Unknown command error: 'FATAL: unrecognized invocation — Segmentation fault (core dumped)  [ '<cmd>' ]'. → Recommendation: Preview the terminal; adjust length or format if the kernel-panic voice feels too heavy.
 
