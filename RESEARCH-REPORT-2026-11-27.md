@@ -300,7 +300,7 @@ Register `--tilt-x` and `--tilt-y` as typed `<number>` CSS custom properties (Ba
 *Source: `freefrontend.com/code/holographic-3d-interactive-card-2026-02-03/`, `web.dev/blog/at-property-baseline`*
 
 **2. simeydotme Layered CSS Blend-Mode Recipe**
-`conic-gradient` pseudo-element with `mix-blend-mode: color-dodge` (or `overlay` for dark backgrounds — use overlay on the necromancer site to avoid washing out dark card bodies). Second layer with `mix-blend-mode: screen` for specular glare. Third sparkle layer with repeating radial-gradient at low opacity for grain. `data-rarity` attribute drives intensity — featured tools (Chimera, v3x) get full foil; standard project cards get subtle etched finish.
+`conic-gradient` pseudo-element with `mix-blend-mode: color-dodge` (or `overlay` for dark backgrounds — use overlay on the necromancer site to avoid washing out dark card bodies). Second layer with `mix-blend-mode: screen` for specular glare. Third sparkle layer with repeating radial-gradient at low opacity for grain. `data-rarity` attribute drives intensity — featured tools (Chimera) get full foil; standard project cards get subtle etched finish.
 *Source: `github.com/simeydotme/pokemon-cards-css`, `deepwiki.com/simeydotme/pokemon-cards-css/3.3-shine-and-glare-effects`*
 
 **3. Three.js MeshPhysicalMaterial Iridescence**
@@ -372,7 +372,7 @@ Recommendation: **ASCII/dithering decode reveal first** (lowest implementation e
 Recommendation: **Build now, alongside or just after the audio gate.** The CRT power-on + ASCII boot log is the fastest full implementation (~4 hours). The sessionStorage once-per-session guard is non-negotiable. The 2.2s forced minimum + real asset tracking separates premium from gimmicky.
 
 **7. Card foil/tilt effects: CSS blend-mode or Three.js MeshPhysicalMaterial?**
-Recommendation: **Both, by layer.** DOM-side project cards get the CSS `@property` tilt + simeydotme `overlay` blend-mode recipe (no new dependencies). Three.js canvas cards (in hero and séance scenes) get `MeshPhysicalMaterial` iridescence natively. Rarity tier system maps featured tools (Chimera, v3x) to full foil; standard cards to subtle etched finish.
+Recommendation: **Both, by layer.** DOM-side project cards get the CSS `@property` tilt + simeydotme `overlay` blend-mode recipe (no new dependencies). Three.js canvas cards (in hero and séance scenes) get `MeshPhysicalMaterial` iridescence natively. Rarity tier system maps featured tools (Chimera) to full foil; standard cards to subtle etched finish.
 
 **8. EPSS live CVE feed: set up the GitHub Actions pipeline now?**
 Recommendation: **Yes, once the first CVE IDs are in the data model.** The pipeline is trivial given the existing deploy-pages Actions workflow. EPSS score is a credibility detail no other researcher portfolio in the indexed set currently shows — it's a free differentiator at ~1 hour of setup.
