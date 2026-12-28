@@ -9,7 +9,7 @@ import { CARDS } from './src/carousel/cards';
 export default defineConfig(async ({ command }) => {
   // dev server and RAISED_OFFLINE builds skip the network (CI PR builds set it)
   const raised = await fetchRaised(
-    ['alienclaw', 'chimera', ...CARDS.map(c => c.name)],
+    ['chimera', ...CARDS.map(c => c.name)],
     command === 'serve' || !!process.env.RAISED_OFFLINE,
   );
   const hero = heroSource();
