@@ -23,7 +23,7 @@ ships to GitHub Pages; no backend.
 - ✅ WebMCP agent tools (merged): four read-only agent tools + séance "stir" integration via `document.modelContext`
 - ✅ Nav: five links — Grimoire, Specialities, Loadout, Services, Contact
 - ✅ Reduced-motion fallbacks, aria-labels on inspect/contact links, print path
-- ✅ Brand scrub complete (af67110): no v3x / pho3nix / l3viathan in source or terminal
+- ✅ Brand scrub complete (af67110): no pho3nix / l3viathan in source or terminal
 
 ## Building & tests
 
