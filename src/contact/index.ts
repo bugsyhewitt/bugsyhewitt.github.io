@@ -1,6 +1,5 @@
 import { magnetize } from '../fx/magnet';
-import { onceInView, makeTermCursor, printLines } from '../fx/terminal';
-import { initSeanceCommands } from './seance';
+import { onceInView, makeTermCursor } from '../fx/terminal';
 
 // Séance terminal: on scroll-in the channel manifest prints line by line, a
 // blood cursor resting at the end. Channel rows are real links; discord copies
@@ -10,13 +9,12 @@ export function initContact(): void {
   const body = document.getElementById('seanceBody');
   if (!term || !body) return;
 
+  const lines = Array.from(body.querySelectorAll<HTMLElement>('[data-line]'));
+  const last = body.querySelector<HTMLElement>('[data-last]');
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   const cursor = makeTermCursor();
-  // the command prompt (and its "[ type help ]" line) joins the manifest before it prints
-  const seance = initSeanceCommands(body, cursor, reduce);
-  const lines = Array.from(body.querySelectorAll<HTMLElement>('[data-line]'));
 
   // discord channel copies its handle (the visible span is the single source)
   const discord = body.querySelector<HTMLElement>('#discordCopy');
@@ -78,28 +76,20 @@ export function initContact(): void {
     body.querySelectorAll<HTMLElement>('.chan').forEach(link => magnetize(link, 8, 0.3));
   }
 
-  if (reduce) { seance.open().appendChild(cursor); return; }
+  if (reduce) { (last || lines[lines.length - 1])?.appendChild(cursor); return; }
 
   term.classList.add('is-live');
+  onceInView(term, run);
 
-  // B1 spotlight + B3 mesh-pause — both keyed on the parent .contact section
-  const section = term.closest<HTMLElement>('.contact');
-  if (section) {
-    // B1: ignite beam on first scroll-into-view, then stop observing
-    const beamObs = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) { section.classList.add('is-lit'); beamObs.disconnect(); }
-    }, { threshold: 0.35 });
-    beamObs.observe(section);
-
-    // B3: pause mesh orb animations when the section is off-screen
-    section.style.setProperty('--mesh-play', 'paused'); // start paused; IO enables on view
-    new IntersectionObserver(entries => {
-      section.style.setProperty('--mesh-play', entries[0].isIntersecting ? 'running' : 'paused');
-    }, { rootMargin: '200px' }).observe(section);
+  function run(): void {
+    let i = 0;
+    (function next(): void {
+      if (i >= lines.length) { (last || lines[lines.length - 1]).appendChild(cursor); return; }
+      const el = lines[i];
+      el.classList.add('printed');
+      el.appendChild(cursor);
+      i++;
+      window.setTimeout(next, el.hasAttribute('data-last') ? 260 : 150);
+    })();
   }
-
-  onceInView(term, () => printLines(lines, cursor, {
-    delay: el => el.hasAttribute('data-last') ? 260 : 150,
-    done: () => seance.open(),
-  }));
 }
