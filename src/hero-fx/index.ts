@@ -81,21 +81,27 @@ export function initHeroFX(canvas: HTMLCanvasElement, opts: HeroFXOptions): void
       const planeMesh = new PlaneMesh(scene, texture, loadedImg.naturalWidth, loadedImg.naturalHeight, w, h);
 
       /* ── Event handlers ─────────────────────────────────────── */
-      /* Cache hero bounds; updated on resize to avoid per-mousemove reflow */
-      let heroRect = heroEl!.getBoundingClientRect();
+      /* Cache the canvas bounds; updated on resize to avoid per-mousemove reflow.
+         The canvas, not .hero: .hero is 188svh tall, the canvas fills the pinned
+         100svh inner, so .hero's height would squash the pointer's vertical position. */
+      let canvasRect = canvas.getBoundingClientRect();
       const mouseUV = new THREE.Vector2();
 
       function onMouseMove(e: MouseEvent): void {
-        mouseUV.set(
-          (e.clientX - heroRect.left) / heroRect.width,
-          1.0 - (e.clientY - heroRect.top) / heroRect.height
-        );
+        /* Pointer in canvas space (0..1, y up), then into grid space: the fragment
+           shader samples the square grid cover-fitted to the canvas (coverUvs with a
+           1:1 source), so the pointer takes the same mapping to land under itself. */
+        const sx = (e.clientX - canvasRect.left) / canvasRect.width;
+        const sy = 1.0 - (e.clientY - canvasRect.top) / canvasRect.height;
+        const rx = Math.min(canvasRect.width / canvasRect.height, 1);
+        const ry = Math.min(canvasRect.height / canvasRect.width, 1);
+        mouseUV.set(sx * rx + (1 - rx) * 0.5, sy * ry + (1 - ry) * 0.5);
         gpgpu.updateMouse(mouseUV);
       }
 
       function onResize(): void {
         const [nw, nh] = canvasDims();
-        heroRect = heroEl!.getBoundingClientRect();
+        canvasRect = canvas.getBoundingClientRect();
         renderer.setSize(nw, nh);
         planeMesh.onResize(nw, nh);
       }
